@@ -11,7 +11,8 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 
 // The contract is now named "Sample" to match what the KRNL CLI expects
 contract Sample is KRNL, ERC721, ERC721URIStorage {
-    uint256 private _nextTokenId;
+    // Starts at 1: _userBadges uses 0 for "no badge", so id 0 let the first user mint again.
+    uint256 private _nextTokenId = 1;
     mapping(address => uint256) private _userBadges;
 
     event ReputationCheckRequested(address indexed user, string githubUsername);
